@@ -1,0 +1,7 @@
+<ul class="list" *ngIf="items.length; else vacio">
+  <li *ngFor="let nombre of items">{{ nombre }}</li>
+</ul>
+
+<ng-template #vacio>
+  <p class="muted">No hay productos aún</p>
+</ng-template>

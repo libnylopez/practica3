@@ -1,0 +1,13 @@
+<form (ngSubmit)="onSubmit()" class="card form">
+  <label for="nombre" class="sr-only">Nombre del producto</label>
+  <input
+    id="nombre"
+    name="nombre"
+    [(ngModel)]="nombre"
+    placeholder="Nombre del producto"
+    required
+  />
+
+  <button type="submit" [disabled]="!nombre.trim()">Agregar</button>
+  <small class="hint" *ngIf="!nombre.trim()">Escribe un nombre para habilitar</small>
+</form>

@@ -1,0 +1,30 @@
+/* ===== Design tokens ===== */
+:root{
+  --bg: #0d1117;            /* oscuro limpio (tipo GitHub) */
+  --text: #e6e9ee;
+  --muted: #9aa3ad;
+  --line: #1f242c;
+  --card: rgba(255,255,255,0.035);
+  --card-line: rgba(255,255,255,0.08);
+  --badge: #2f81f7;
+  --focus: rgba(47,129,247,.22);
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0; color: var(--text);
+  background: linear-gradient(180deg, #0d1117, #0b0f14); /* sutilísimo */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+::selection{ background: rgba(255,255,255,.08); }
+a{ color: inherit; text-decoration: none; }
+
+/* util: solo para accesibilidad (oculta visualmente pero legible por screen readers) */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}

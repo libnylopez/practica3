@@ -1,0 +1,35 @@
+<section class="shell">
+  <header class="hero">
+    <h1>Carrito de compras</h1>
+
+    <div class="toolbar">
+      <button class="chip" (click)="toggleOrden()">
+        {{ ordenarAZ ? 'A→Z' : 'Orden original' }}
+      </button>
+      <button class="chip" (click)="vaciarTodo()" [disabled]="!productos.length">Vaciar</button>
+    </div>
+  </header>
+
+  <!-- feedback -->
+  <p class="flash" [class.ok]="tipoMensaje==='ok'" [class.warn]="tipoMensaje==='warn'" *ngIf="mensaje">
+    {{ mensaje }}
+  </p>
+
+  <!-- Sección Agregar (título aquí SOLAMENTE) -->
+  <section class="card card-pad">
+    <h2 class="section-title">Agregar producto</h2>
+    <app-agregar (agregar)="onAgregarProducto($event)"></app-agregar>
+  </section>
+
+  <!-- Sección Productos (título aquí SOLAMENTE) -->
+  <section class="card card-pad" *ngIf="mostrarCart">
+    <h2 class="section-title">Productos</h2>
+    <app-cart [items]="productosParaCart"></app-cart>
+  </section>
+
+  <!-- FAB -->
+  <button class="fab" (click)="toggleCart()" aria-label="Abrir carrito">
+    🛒
+    <span class="badge" *ngIf="productos.length">{{ productos.length }}</span>
+  </button>
+</section>

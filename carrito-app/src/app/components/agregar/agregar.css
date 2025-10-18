@@ -1,0 +1,16 @@
+.card.form{ display:grid; gap:14px; }
+input{
+  padding:14px 16px; border:1px solid var(--line);
+  background: rgba(255,255,255,0.02); color: var(--text);
+  border-radius:14px; outline:none; transition:border-color .16s, box-shadow .16s, background .16s;
+}
+input:focus{ border-color: var(--badge); box-shadow: 0 0 0 6px var(--focus); background: rgba(255,255,255,0.03); }
+button{
+  justify-self:start; color:#fff; background: #1f6feb; /* botón sobrio */
+  border:1px solid #1a4fa9; padding:10px 16px; border-radius:14px; cursor:pointer;
+  transition:transform .08s, opacity .2s, background .16s, border-color .16s;
+}
+button:hover{ background:#1b5fd1; border-color:#174fae; }
+button:active{ transform: translateY(1px); }
+button[disabled]{ opacity:.5; cursor:not-allowed; }
+.hint{ color: var(--muted); }
